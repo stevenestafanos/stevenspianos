@@ -117,9 +117,12 @@ footer nav .gbadge svg{width:14px;height:14px;fill:none}
 @media (prefers-color-scheme:dark){footer nav .gbadge{border-color:#ffffff}}.more{display:block;font-size:.98rem;color:var(--soft)}.more .revlink{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.22em;padding:.5rem .15rem}.more .revlink:hover,.more .revlink:focus-visible{color:var(--redtext);text-decoration-color:currentColor}.tt{letter-spacing:.03em}#signup-dialog{width:min(760px,calc(100vw - 2rem));height:min(880px,calc(100vh - 2rem));height:min(880px,calc(100dvh - 2rem));max-width:none;max-height:none;margin:auto;padding:0;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);overflow:hidden}
 #signup-dialog[open]{display:flex;flex-direction:column}
 #signup-dialog::backdrop{background:rgba(10,9,8,.72)}
-.sd-bar{display:flex;align-items:center;gap:1rem;padding:.5rem .5rem .5rem 1rem;border-bottom:1px solid var(--rule)}
-.sd-bar strong{margin-right:auto;font:800 1rem/1.2 NunitoSansP,sans-serif}
-.sd-bar a{color:var(--soft);font-size:.9rem}
+.sd-bar{display:flex;align-items:center;gap:1rem;padding:.9rem .5rem .9rem 2rem;border-bottom:1px solid var(--rule)}
+.sd-head{margin-right:auto}
+.sd-head .eyebrow{margin:0 0 .3rem}
+.sd-head h2{margin:0;font-size:1.5rem;white-space:nowrap}
+@media (max-width:600px){.sd-bar{gap:.5rem;padding-left:1.75rem}.sd-head h2{font-size:1.25rem}}
+.sd-bar a{color:var(--soft);font-size:.9rem;white-space:nowrap}
 .sd-bar button{width:2.75rem;height:2.75rem;border:0;border-radius:4px;background:transparent;color:inherit;font:400 1.75rem/1 sans-serif;cursor:pointer}
 .sd-bar button:hover,.sd-bar button:focus-visible{background:var(--red);color:#fff}
 #signup-dialog iframe{flex:1;width:100%;border:0;background:#fff}
@@ -195,7 +198,7 @@ Cal.config.forwardQueryParams = true;
 Cal.ns["introductory-call"]("ui", {"cssVarsPerTheme":{"light":{"cal-brand":"#C23A22"},"dark":{"cal-brand":"#C23A22"}},"hideEventTypeDetails":false,"layout":"month_view"});
 </script>
 <dialog id="signup-dialog" aria-labelledby="sd-title">
-<div class="sd-bar"><strong id="sd-title">Sign Up for Lessons</strong><a href="https://form.jotform.com/263010887861057" target="_blank" rel="noopener" data-direct>Open in new tab</a><button type="button" aria-label="Close">&times;</button></div>
+<div class="sd-bar"><div class="sd-head"><p class="eyebrow">Sign up</p><h2 id="sd-title">Ready to start?</h2></div><a href="https://form.jotform.com/263010887861057" target="_blank" rel="noopener" data-direct>Open in new tab</a><button type="button" aria-label="Close">&times;</button></div>
 <iframe title="Piano lesson sign-up form" allow="payment"></iframe>
 </dialog>
 <script>
