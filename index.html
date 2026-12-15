@@ -196,7 +196,7 @@ location.href='https://wa.me/'+n;});});
 Cal("init", "introductory-call", {origin:"https://app.cal.com"});
 Cal.config = Cal.config || {};
 Cal.config.forwardQueryParams = true;
-Cal.ns["introductory-call"]("ui", Object.assign({"cssVarsPerTheme":{"light":{"cal-brand":"#C23A22"},"dark":{"cal-brand":"#C23A22","cal-brand-text":"#FFFFFF"}},"hideEventTypeDetails":false,"layout":"month_view"}, window.matchMedia("(prefers-color-scheme: dark)").matches ? {"styles":{"body":{"background":"#141311"}}} : {}));
+Cal.ns["introductory-call"]("ui", Object.assign({"cssVarsPerTheme":{"light":{"cal-brand":"#C23A22"},"dark":{"cal-brand":"#C23A22","cal-brand-text":"#FFFFFF"}},"hideEventTypeDetails":false,"layout":"month_view"}, window.matchMedia("(prefers-color-scheme: dark)").matches ? {"styles":{"body":{"background":"#0A0A09"}}} : {}));
 document.querySelectorAll('a[data-cal-link]').forEach(function(a){a.addEventListener('click',function(e){if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();setTimeout(function(){if(!document.querySelector('cal-modal-box'))location.href=a.href;},3000);});});
 </script>
 <dialog id="signup-dialog" aria-labelledby="sd-title">
