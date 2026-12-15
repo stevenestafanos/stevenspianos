@@ -130,6 +130,7 @@ html:has(#signup-dialog[open]){overflow:hidden}
 @media (max-width:600px){#signup-dialog{width:100vw;height:100vh;height:100dvh;margin:0;border:0;border-radius:0}}
 .legal{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.4rem 1.2rem;margin-top:.9rem;font-size:.85rem;font-weight:400;text-transform:none;letter-spacing:normal;line-height:1.6;color:var(--soft);text-align:center}.legal *{font-family:NunitoP,system-ui,sans-serif;font-weight:400}.legal summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;list-style:none}.legal summary::-webkit-details-marker{display:none}.legal details[open]{flex-basis:100%}.legal details p{max-width:30rem;margin:.6rem auto 0}
 </style>
+<style>cal-modal-box{color-scheme:light}</style>
 </head>
 <body>
 <div class="topkeys" aria-hidden="true"></div>
@@ -197,7 +198,7 @@ Cal("init", "introductory-call", {origin:"https://app.cal.com"});
 Cal.config = Cal.config || {};
 Cal.config.forwardQueryParams = true;
 Cal.ns["introductory-call"]("ui", {"cssVarsPerTheme":{"light":{"cal-brand":"#C23A22"},"dark":{"cal-brand":"#C23A22","cal-brand-text":"#FFFFFF"}},"hideEventTypeDetails":false,"layout":"month_view"});
-document.querySelectorAll('a[data-cal-link]').forEach(function(a){a.addEventListener('click',function(){Cal.ns["introductory-call"]("ui",{"styles":{"body":{"background":window.matchMedia("(prefers-color-scheme: dark)").matches?"#0A0A09":"transparent"}}});},true);});
+document.querySelectorAll('a[data-cal-link]').forEach(function(a){a.addEventListener('click',function(){Cal.ns["introductory-call"]("ui",{"theme":window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light","styles":{"body":{"background":"transparent"}}});},true);});
 document.querySelectorAll('a[data-cal-link]').forEach(function(a){a.addEventListener('click',function(e){if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();setTimeout(function(){if(!document.querySelector('cal-modal-box'))location.href=a.href;},3000);});});
 </script>
 <dialog id="signup-dialog" aria-labelledby="sd-title">
