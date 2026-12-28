@@ -167,7 +167,8 @@ main section.cta a:not(.btn){color:#E8664C}
 </style>
 <style>/* motion */
 .topkeys{position:relative;overflow:hidden}
-.topkeys:focus-visible{outline:3px solid #C23A22;outline-offset:-3px}
+.topkeys:focus,.topkeys:focus-visible{outline:none}
+.topkeys.tabbed:focus{outline:3px solid #C23A22;outline-offset:-3px}
 .topkeys svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .topkeys rect,.topkeys path{cursor:pointer;transition:fill .35s,fill-opacity .35s;-webkit-tap-highlight-color:transparent}
 .topkeys path{fill:#C23A22;fill-opacity:0}.topkeys rect{fill:#1F1E1B}.topkeys path.on{fill-opacity:1;transition:none}.topkeys rect.on{fill:#C23A22;transition:none}.topkeys rect.gap{pointer-events:none;cursor:default}
@@ -325,7 +326,9 @@ var last=0;addEventListener('resize',function(){if(box.clientWidth!==last){last=
 last=box.clientWidth;build();
 /* computer keyboard: A to K are the white keys from middle C, W E T Y U the black ones, Z and X move down and up an octave */
 var octave=0;
-box.addEventListener('pointerdown',function(){box.focus({preventScroll:true})});
+box.addEventListener('pointerdown',function(){box.classList.remove('tabbed');box.focus({preventScroll:true})});
+box.addEventListener('keyup',function(e){if(e.key==='Tab')box.classList.add('tabbed')});
+box.addEventListener('blur',function(){if(document.activeElement!==box)box.classList.remove('tabbed')});
 addEventListener('keydown',function(e){
 if(document.activeElement!==box||e.repeat||e.metaKey||e.ctrlKey||e.altKey||document.querySelector('dialog[open],cal-modal-box'))return;
 if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
