@@ -301,7 +301,7 @@ function build(){
 var w=box.clientWidth,ht=box.clientHeight;if(!w||!ht)return;
 var W=w*230/ht,T=408.1,start=(W-T)/2,s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 '+W+' 230');
 var whites=[],blacks=[],centre=[];
-for(var n=-Math.ceil(start/T);start+n*T<W;n++){var x=start+n*T,base=60+12*Math.max(-2,Math.min(2,n));
+for(var n=-Math.ceil(start/T);start+n*T<W;n++){var x=start+n*T,base=60+12*Math.max(-3,Math.min(3,n));
 var bl=[[41.3,1],[99.6,3],[216.2,6],[274.5,8],[332.8,10]];
 [0,2,4,5,7,9,11].forEach(function(semi,i){
 /* white key shape, notched around the black keys */
