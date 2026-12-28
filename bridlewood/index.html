@@ -322,12 +322,14 @@ first=false;}
 addEventListener('pointerup',function(){down=false});addEventListener('pointercancel',function(){down=false});
 var last=0;addEventListener('resize',function(){if(box.clientWidth!==last){last=box.clientWidth;build();}});
 last=box.clientWidth;build();
-/* computer keyboard: A to K are the white keys from middle C, W E T Y U the black ones */
+/* computer keyboard: A to K are the white keys from middle C, W E T Y U the black ones, Z and X move down and up an octave */
+var octave=0;
 addEventListener('keydown',function(e){
 if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||document.querySelector('dialog[open],cal-modal-box'))return;
 if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+var z=(e.key||'').toLowerCase();if(z==='z'||z==='x'){octave=Math.max(-3,Math.min(3,octave+(z==='x'?1:-1)));return;}
 var i='awsedftgyhujk'.indexOf((e.key||'').toLowerCase());if(i<0||e.key.length!==1)return;
-var r=box.querySelector('[data-m="'+(60+i)+'"]');if(r)press(r);sound(60+i);nudge();});
+var m=60+12*octave+i,r=box.querySelector('[data-m="'+m+'"]')||box.querySelector('[data-m="'+(60+i)+'"]');if(r)press(r);sound(m);nudge();});
 /* sections ease in on scroll */
 if(!still&&'IntersectionObserver' in window){
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;io.unobserve(t);t.classList.add('in');
