@@ -165,6 +165,31 @@ main section.cta a:not(.btn){color:#E8664C}
 .rates~p:not(.rnote){font-size:1.05rem;color:var(--soft)}.rnote.fine{font-size:.75rem}
 @media (min-width:56rem){.hero .ctas{display:grid;grid-template-columns:auto auto;justify-content:start;gap:.8rem}.hero .ctas .btn{text-align:center}.hero .ctas .btn:first-child{grid-column:1/-1}}@media (min-width:68.75rem){.hero .ctas{display:flex;flex-wrap:nowrap;gap:.6rem}.hero .ctas .btn{padding-inline:.9rem;white-space:nowrap}}
 </style>
+<style>/* motion */
+.topkeys{position:relative;overflow:hidden}
+.topkeys svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.topkeys rect,.topkeys path{cursor:pointer;transition:fill .35s,fill-opacity .35s;-webkit-tap-highlight-color:transparent}
+.topkeys path{fill:#C23A22;fill-opacity:0}.topkeys rect{fill:#1F1E1B}.topkeys path.on{fill-opacity:1;transition:none}.topkeys rect.on{fill:#C23A22;transition:none}.topkeys rect.gap{pointer-events:none;cursor:default}
+@media (prefers-reduced-motion:no-preference){
+.hero .wrap>*,.hero .wrap>div>*{animation:rise .7s ease both}
+.hero .wrap>div>h1{animation-delay:.05s}.hero .wrap>div>.lede{animation-delay:.2s}.hero .wrap>div>.ctas{animation-delay:.35s}
+.hero .wrap>div:first-child{animation:none}.hero .wrap>img{animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.card:not(.reveal):not(.placeholder){transition:transform .25s,box-shadow .25s}
+.card:not(.reveal):hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.btn{transition:transform .15s,background-color .2s,color .2s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:none}
+}
+/* sign-up prompt after playing */
+.nudge{position:fixed;z-index:20;left:50%;bottom:1rem;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 2rem);display:flex;align-items:center;gap:1rem;padding:.8rem .6rem .8rem 1.1rem;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-top:4px solid #C23A22;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.22);line-height:1.35}
+.nudge p{margin:0}.nudge .btn{border:0;cursor:pointer;white-space:nowrap}.nudge .x{border:0;background:none;color:inherit;font-size:1.6rem;line-height:1;width:2.5rem;height:2.5rem;cursor:pointer}
+/* phones: swipe through reviews, next one peeking */
+@media (max-width:47.99rem){
+.cards.reviews{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;margin:0 -1.5rem;padding:0 1.5rem .8rem;scroll-padding:0 1.5rem}
+.cards.reviews>.card{flex:0 0 86%;scroll-snap-align:start}
+}
+</style>
 </head>
 <body>
 <div class="topkeys" aria-hidden="true"></div>
@@ -248,6 +273,69 @@ d.showModal();
 });
 d.querySelector('button').addEventListener('click',function(){d.close()});
 d.addEventListener('click',function(e){if(e.target===d)d.close()});
+})();
+</script>
+<script>
+/* playable keys: sound only after a tap */
+(function(){
+var box=document.querySelector('.topkeys'),NS='http://www.w3.org/2000/svg',ac,down=false,still=matchMedia('(prefers-reduced-motion: reduce)').matches,first=true;
+var buf={},fetching=false,last_note;
+/* real grand piano recordings (Salamander), one every three semitones */
+function load(){Object.keys(PIANO).forEach(function(n){if(buf[n]!==undefined)return;buf[n]=null;var s=atob(PIANO[n]),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);ac.decodeAudioData(u.buffer,function(b){buf[n]=b;if(want[n]){var w=want[n];delete want[n];play(n,w);}});});}
+var want={};
+function play(n,m){var src=ac.createBufferSource(),g=ac.createGain();src.buffer=buf[n];src.playbackRate.value=Math.pow(2,(m-n)/12);g.gain.value=.9;src.connect(g);g.connect(ac.destination);src.start();}
+function sound(m){var A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=ac||new A();if(ac.state!=='running')ac.resume();
+/* fetch the recordings on the first tap only, so the page itself stays quick */
+if(!window.PIANO){last_note=m;if(!fetching){fetching=true;var tag=document.createElement('script');tag.src=location.protocol==='file:'?'piano_samples.js':'/piano_samples.js';tag.onload=function(){sound(last_note)};tag.onerror=function(){fetching=false;tag.remove()};document.body.appendChild(tag);}return;}
+load();
+var n=Object.keys(PIANO).reduce(function(a,b){return Math.abs(b-m)<Math.abs(a-m)?b:a});if(buf[n])play(n,m);else want[n]=m;}
+/* after someone has played a while, invite them to sign up (once per visit) */
+var played=0,asked=false,idle;
+function nudge(){if(asked)return;played++;clearTimeout(idle);if(played<15)return;idle=setTimeout(function(){asked=true;
+var n=document.createElement('div');n.className='nudge';n.setAttribute('role','status');
+n.innerHTML='<p><b>Enjoying this?</b><br>Want to do it better?</p><button type="button" class="btn small">Sign up</button><button type="button" class="x" aria-label="Close">&times;</button>';
+n.querySelector('.btn').onclick=function(){n.remove();var a=document.querySelector('.bar a.btn');if(a)a.click();};
+n.querySelector('.x').onclick=function(){n.remove()};document.body.appendChild(n);},2000);}
+function press(r,ms){r.classList.add('on');setTimeout(function(){r.classList.remove('on')},ms||160);}
+function build(){
+var w=box.clientWidth,ht=box.clientHeight;if(!w||!ht)return;
+var W=w*230/ht,T=408.1,start=(W-T)/2,s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 '+W+' 230');
+var whites=[],blacks=[],centre=[];
+for(var n=-Math.ceil(start/T);start+n*T<W;n++){var x=start+n*T,base=60+12*Math.max(-2,Math.min(2,n));
+var bl=[[41.3,1],[99.6,3],[216.2,6],[274.5,8],[332.8,10]];
+[0,2,4,5,7,9,11].forEach(function(semi,i){
+/* white key shape, notched around the black keys */
+var a=x+i*58.3+2,b=x+(i+1)*58.3,l=a,r=b;
+bl.forEach(function(k){var k0=x+k[0],k1=k0+34;if(k0<a&&k1>a)l=k1;if(k0<b&&k1>b)r=k0;});
+var p=document.createElementNS(NS,'path');p.setAttribute('d','M'+l+' 0H'+r+'V143H'+b+'V230H'+a+'V143H'+l+'Z');whites.push([p,base+semi]);if(n===0)centre[semi]=p;});
+bl.forEach(function(k){var q=document.createElementNS(NS,'rect');q.setAttribute('x',x+k[0]);q.setAttribute('width',34);q.setAttribute('height',143);blacks.push([q,base+k[1]]);});}
+whites.concat(blacks).forEach(function(k){var el=k[0];el.setAttribute('data-m',k[1]);if(el.tagName==='path'){el.style.cssText='';}
+el.addEventListener('pointerdown',function(e){down=true;if(el.hasPointerCapture&&el.hasPointerCapture(e.pointerId))el.releasePointerCapture(e.pointerId);press(el);sound(k[1]);nudge();});
+el.addEventListener('pointerenter',function(){if(down){press(el);sound(k[1]);nudge();}});
+s.appendChild(el);});
+/* draw the key dividers in the same picture, between the white and black keys */
+var gaps=[];for(var m=-Math.ceil(start/T);start+m*T<W;m++)for(var j=0;j<7;j++){var g=document.createElementNS(NS,'rect');g.setAttribute('class','gap');g.setAttribute('x',start+m*T+j*58.3);g.setAttribute('width',2);g.setAttribute('height',230);gaps.push(g);}
+var firstBlack=s.querySelector('rect');gaps.forEach(function(g){s.insertBefore(g,firstBlack)});
+box.style.backgroundImage='none';box.textContent='';box.appendChild(s);
+if(first&&!still){[0,4,7].forEach(function(semi,i){setTimeout(function(){if(centre[semi])press(centre[semi],450)},700+i*180)});}
+first=false;}
+addEventListener('pointerup',function(){down=false});addEventListener('pointercancel',function(){down=false});
+var last=0;addEventListener('resize',function(){if(box.clientWidth!==last){last=box.clientWidth;build();}});
+last=box.clientWidth;build();
+/* computer keyboard: A to K are the white keys from middle C, W E T Y U the black ones */
+addEventListener('keydown',function(e){
+if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||document.querySelector('dialog[open],cal-modal-box'))return;
+if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+var i='awsedftgyhujk'.indexOf((e.key||'').toLowerCase());if(i<0||e.key.length!==1)return;
+var r=box.querySelector('[data-m="'+(60+i)+'"]');if(r)press(r);sound(60+i);nudge();});
+/* sections ease in on scroll */
+if(!still&&'IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;io.unobserve(t);t.classList.add('in');
+setTimeout(function(){t.classList.remove('reveal','in');t.style.transitionDelay='';},1200);});},{threshold:.12});
+document.querySelectorAll('.block h2,.about,.card,.cta .wrap').forEach(function(el){
+if(el.getBoundingClientRect().top<innerHeight||el.closest('.reviews'))return;
+if(el.classList.contains('card'))el.style.transitionDelay=(Array.prototype.indexOf.call(el.parentNode.children,el)*.12)+'s';
+el.classList.add('reveal');io.observe(el);});}
 })();
 </script>
 </body>
