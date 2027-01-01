@@ -109,9 +109,9 @@ function send(){
 /* tap or click moves on; keyboard users press Enter */
 let timer,tapped=0;
 const go=()=>{clearTimeout(timer);const here=at;timer=setTimeout(()=>{if(at===here&&!listOpen)$('form').requestSubmit()},350)};
-$('form').addEventListener('pointerdown',ev=>{tapped=ev.target.id==='su-age'?1:0});
+$('form').addEventListener('pointerdown',ev=>{tapped=ev.target.id==='su-age'||ev.target.closest('.su-opt')?1:0});
 $('form').addEventListener('keydown',ev=>{tapped=0;if(ev.key==='Enter'&&ev.target.tagName==='SELECT'){ev.preventDefault();$('form').requestSubmit()}});
-$('form').addEventListener('click',ev=>{const t=ev.target;if(t.type==='radio'&&ev.detail>0||t.type==='radio'&&ev.pointerType){if(t.value!=='Other')go()}});
+$('form').addEventListener('click',ev=>{const t=ev.target;if(t.type==='radio'&&(tapped||ev.detail>0||ev.pointerType)){if(t.value!=='Other')go()}});
 $('form').addEventListener('change',ev=>{if(ev.target.id==='su-age'&&tapped&&ev.target.value)go()});
 $('form').addEventListener('change',ev=>{const w=$('otherWrap');if(w&&(ev.target.type==='radio'||ev.target.type==='checkbox'))w.hidden=![...dlg.querySelectorAll('.su-opt input:checked')].some(x=>x.value==='Other')});
 const start=s=>{if(s&&s.data){data=s.data;at=s.at}render(false);$('pop').showModal();const h=document.querySelector('#body h1');h&&h.focus({preventScroll:true})};
