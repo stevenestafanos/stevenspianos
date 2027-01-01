@@ -21,6 +21,7 @@ const Q=[
 {q:"Which day(s) work for you?",req:1,check:'days',o:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']},
 {q:"What times work best?",fields:[{k:'times',l:'Times',p:'e.g. weekday evenings',opt:1}]},
 {q:"Have you played piano before?",req:1,radio:'exp',o:["No experience (Chopsticks doesn't count... yet)","Some experience","Currently taking lessons elsewhere"]},
+{q:"What will you practise on?",req:1,radio:'instrument',o:['Acoustic piano','Digital piano (weighted keys)','Keyboard (unweighted, or not sure)','Nothing yet, planning to get one']},
 {q:"What would you love to play?",check:'styles',o:['Classical','Jazz','Pop and contemporary','Not sure yet']},
 {q:"Which music app(s) do you use?",hint:"Optional. It's a useful way to share musical ideas, so I can send you music to listen to.",when:adult,check:'apps',other:1,o:['Spotify','Apple Music','YouTube / YouTube Music','Amazon Music','Anghami']},
 {q:"How did you hear about me?",radio:'heard',other:1,o:['Poster','Referral','Online search','Door flyer','Social media']},
