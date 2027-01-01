@@ -26,6 +26,16 @@ const Q=[
 {q:"How did you hear about me?",radio:'heard',other:1,o:['Poster','Referral','Online search','Door flyer','Social media']},
 {q:"Anything else I should know?",fields:[{k:'more',l:'Your note',type:'area',p:'Dreams of Carnegie Hall, a fear of scales, a neighbour who plays too loud: all welcome.',opt:1}]}
 ];
+/* Home visits: the warning stays on unless the postal code is in an area served */
+const SERVED=/^(K2[ABCEGHJKLMRSTVW]|K1Z|K4M|K0A(1L0|1T0|2Z0))/;
+function area(){
+ const box=$('area'),el=$('postal');if(!box||!el)return;
+ const pc=el.value.toUpperCase().replace(/[^A-Z0-9]/g,''),ok=SERVED.test(pc);
+ box.hidden=ok||pc.length<6;
+ const t=ok||pc.length<6?'':'This may be outside my usual home-visit area.';
+ const m=$('areamsg');if(m.textContent!==t)m.textContent=t;
+}
+const areaBox='<div class="su-area" id="su-area"><p role="status"><b id="su-areamsg"></b> You can still send this and I\'ll confirm, or pick another option:</p><button type="button" data-place="Online">Online</button><button type="button" data-place="At the teacher\'s home (Kanata)">At my place in Kanata</button></div>';
 const shown=()=>Q.filter(s=>!s.when||s.when(data));
 const chev=f=>`<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${f?'M9 5l7 7-7 7':'M15 5l-7 7 7 7'}"/></svg>`;
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
@@ -63,12 +73,13 @@ function render(focus,dir){
  }else{
   const s=list[at],star=s.req?' <span class="su-req" aria-hidden="true">*</span>':'';
   const head=`<h3 tabindex="-1" id="su-qh">${s.q}${star}</h3>${s.hint?`<p class="su-hint" id="su-hint">${s.hint}</p>`:''}`;
-  b.innerHTML=`<fieldset aria-labelledby="su-qh" ${s.hint?'aria-describedby="su-hint"':''}>${head}<div class="su-stack">${s.fields?s.fields.map(f=>field(f,s.req)).join(''):choices(s)}</div>${s.radio||s.q.startsWith('How old')?'<p class="su-sr">Clicking or tapping an answer moves to the next question.</p>':''}</fieldset><p class="su-err" id="su-err" role="alert"></p>`;
+  b.innerHTML=`<fieldset aria-labelledby="su-qh" ${s.hint?'aria-describedby="su-hint"':''}>${head}<div class="su-stack">${s.fields?s.fields.map(f=>field(f,s.req)).join(''):choices(s)}</div>${s.fields&&s.fields.some(f=>f.k==='postal')?areaBox:''}${s.radio||s.q.startsWith('How old')?'<p class="su-sr">Clicking or tapping an answer moves to the next question.</p>':''}</fieldset><p class="su-err" id="su-err" role="alert"></p>`;
   n.innerHTML=`<button type="button" id="su-prev" aria-label="Previous question">${chev(0)}</button><button type="button" class="su-solid" id="su-count" aria-label="Question ${at+1} of ${list.length}. Show all questions">${at+1} of ${list.length}</button><button type="submit" ${at===list.length-1?'':'aria-label="Next question"'}>${at===list.length-1?'SUBMIT':chev(1)}</button>`;
   $('prev').onclick=()=>{save();at--;render(true,-1)};
   $('count').onclick=()=>{save();listOpen=true;render(true)};
  }
  wrap();
+ area();b.querySelectorAll('[data-place]').forEach(x=>x.onclick=()=>{save();data.place=x.dataset.place;render(true,1)});
  if(old&&dir&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const h=b.offsetHeight;if(h!==old)b.animate([{height:old+'px',minHeight:0},{height:h+'px',minHeight:0}],{duration:320,easing:'ease-out'})}
  $('fill').style.width=(at<0?0:Math.min(at/list.length,1)*100)+'%';
  if(focus){const h=b.querySelector('h3');h&&h.focus({preventScroll:true})}
@@ -106,6 +117,7 @@ function send(){
  sending=true;$('form').querySelector('[type=submit]').disabled=true;
  fetch(ENDPOINT,{method:'POST',body:JSON.stringify(out)}).then(r=>r.json()).then(r=>r&&r.ok?done():fail()).catch(fail);
 }
+$('form').addEventListener('input',area);$('form').addEventListener('change',area);
 /* tap or click moves on; keyboard users press Enter */
 let timer,tapped=0;
 const go=()=>{clearTimeout(timer);const here=at;timer=setTimeout(()=>{if(at===here&&!listOpen)$('form').requestSubmit()},350)};

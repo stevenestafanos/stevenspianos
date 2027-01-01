@@ -27,7 +27,7 @@ function attach(input){
    const get=(t,k)=>{const c=(place.addressComponents||[]).find(c=>c.types.includes(t));return c?c[k||'longText']:''};
    const street=(get('street_number')+' '+get('route')).trim();
    if(!input.isConnected||!street)return;
-   const put=(id,v)=>{const el=document.getElementById('su-'+id);if(el&&v){el.value=v;el.removeAttribute('aria-invalid')}};
+   const put=(id,v)=>{const el=document.getElementById('su-'+id);if(el&&(v||id==='postal')){el.value=v;el.removeAttribute('aria-invalid');el.dispatchEvent(new Event('change',{bubbles:true}))}};
    put('street',street);put('city',get('locality')||get('sublocality')||get('postal_town'));
    put('state',get('administrative_area_level_1'));put('postal',get('postal_code'));
    const code=get('country','shortText');
