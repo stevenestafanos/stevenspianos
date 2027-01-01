@@ -115,9 +115,15 @@ $('form').addEventListener('click',ev=>{const t=ev.target;if(t.type==='radio'&&e
 $('form').addEventListener('change',ev=>{if(ev.target.id==='su-age'&&tapped&&ev.target.value)go()});
 $('form').addEventListener('change',ev=>{const w=$('otherWrap');if(w&&(ev.target.type==='radio'||ev.target.type==='checkbox'))w.hidden=![...dlg.querySelectorAll('.su-opt input:checked')].some(x=>x.value==='Other')});
 const start=s=>{if(s&&s.data){data=s.data;at=s.at}render(false);$('pop').showModal();const h=document.querySelector('#body h1');h&&h.focus({preventScroll:true})};
+function openForm(){if(!dlg.open)dlg.showModal();render(false);const h=dlg.querySelector('#su-body h3');h&&h.focus({preventScroll:true})}
 document.querySelectorAll('a[data-signup]').forEach(a=>{a.setAttribute('aria-haspopup','dialog');a.addEventListener('click',e=>{
  if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
- e.preventDefault();if(!dlg.open)dlg.showModal();render(false);const h=dlg.querySelector('#su-body h3');h&&h.focus({preventScroll:true})})});
+ e.preventDefault();openForm()})});
 dlg.querySelector('.sd-bar button').addEventListener('click',()=>{save();dlg.close()});
 dlg.addEventListener('cancel',save);
+/* direct link: /#signup opens the form on arrival */
+const fromLink=()=>{if(location.hash==='#signup')openForm()};
+addEventListener('hashchange',fromLink);
+dlg.addEventListener('close',()=>{if(location.hash==='#signup')history.replaceState(null,'',location.pathname+location.search)});
+fromLink();
 })();
