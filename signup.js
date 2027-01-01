@@ -16,7 +16,7 @@ const Q=[
 {q:"Email address",req:1,fields:[{k:'email',l:'Email address',type:'email',ac:'email'}]},
 {q:"Phone number",hint:"Include your country code if outside Canada.",req:1,fields:[{k:'phone',l:'Phone number',type:'tel',ac:'tel',p:'+1 613 555 0123'}]},
 {q:"Where would you like your lessons?",req:1,radio:'place',o:["At the teacher's home (Kanata)","At the student's home","Online"]},
-{q:"What's your address?",req:1,when:d=>d.place==="At the student's home",fields:[{k:'street',l:'Street address',ac:'address-line1'},{k:'street2',l:'Street address line 2 (optional)',ac:'address-line2',opt:1},{k:'city',l:'City',ac:'address-level2'},{k:'state',l:'Province or state',ac:'address-level1'},{k:'postal',l:'Postal code',ac:'postal-code'},{k:'country',l:'Country',type:'select',o:countries,ac:'country-name'}]},
+{q:"What's your address?",req:1,when:d=>d.place==="At the student's home",fields:[{k:'street',l:'Street address',ac:'address-line1'},{k:'street2',l:'Unit or apartment (optional)',ac:'address-line2',opt:1},{k:'city',l:'City',ac:'address-level2'},{k:'postal',l:'Postal code',ac:'postal-code'}]},
 {q:"Where are you located?",hint:"City, plus province, state or country. For example: Montreal, QC, Canada",req:1,when:d=>d.place==='Online',fields:[{k:'where',l:'Your location'}]},
 {q:"Which day(s) work for you?",req:1,check:'days',o:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']},
 {q:"What times work best?",fields:[{k:'times',l:'Times',p:'e.g. weekday evenings',opt:1}]},

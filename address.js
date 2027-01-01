@@ -41,7 +41,7 @@ function attach(input){
   wait=setTimeout(async()=>{
    try{
     const P=await load();token=token||new P.AutocompleteSessionToken();
-    const r=await P.AutocompleteSuggestion.fetchAutocompleteSuggestions({input:q,sessionToken:token,includedRegionCodes:['ca'],locationBias:{center:{lat:45.35,lng:-75.75},radius:50000}});
+    const r=await P.AutocompleteSuggestion.fetchAutocompleteSuggestions({input:q,sessionToken:token,includedRegionCodes:['ca'],locationRestriction:{south:44.96,west:-76.36,north:45.54,east:-75.24}});
     if(mine!==run||!input.isConnected||document.activeElement!==input)return;
     items=r.suggestions.map(s=>s.placePrediction).filter(Boolean);on=-1;
     list.textContent='';
