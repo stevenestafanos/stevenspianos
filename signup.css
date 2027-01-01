@@ -1,0 +1,63 @@
+/* Sign-up form. Uses the page's own colours and fonts. */
+#signup-dialog{height:auto;max-height:calc(100dvh - 24px);width:min(560px,calc(100vw - 24px));background:var(--card);color:var(--ink)}
+.su-prog{height:4px;flex:none;background:var(--rule)}
+.su-prog i{display:block;height:100%;width:0;background:var(--red);transition:width .35s ease-out}
+#su-form{display:flex;flex-direction:column;flex:1;min-height:0;margin:0}
+#su-body{flex:1 1 auto;min-height:min(420px,calc(100dvh - 240px));overflow:auto;display:flex;flex-direction:column;text-align:center;padding:8px 28px 28px}
+.su-pane{margin:auto 0;width:100%}
+#su-body [hidden]{display:none}
+#su-body h3{font:900 1.55rem/1.25 NunitoSansP,system-ui,sans-serif;margin:0 0 10px;text-wrap:balance}
+#su-body h3:focus{outline:none}
+#su-body p{margin:0 0 14px}
+#su-body fieldset{border:0;margin:0;padding:0;min-width:0}
+.su-req{color:var(--redtext)}
+#su-body .su-hint{color:var(--grey);margin:0 auto;max-width:34ch;text-wrap:balance}
+.su-stack{margin-top:28px;text-align:left}
+.su-f{display:block;margin:20px 0 0;font-size:.85rem;font-weight:600;color:var(--grey)}
+.su-f:first-child{margin-top:0}
+#su-body input[type=text],#su-body input[type=email],#su-body input[type=tel],#su-body select,#su-body textarea{box-sizing:border-box;width:100%;font:inherit;font-size:1rem;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--grey);border-radius:0;padding:8px 2px}
+#su-body select option{background:var(--card);color:var(--ink)}
+#su-body ::placeholder{color:var(--grey);opacity:1}
+#su-body input:focus,#su-body select:focus,#su-body textarea:focus{outline:none;border-bottom-color:var(--red);box-shadow:0 1px 0 var(--red)}
+#su-body [aria-invalid=true]{border-bottom:3px solid var(--redtext)}
+.su-opt{display:flex;gap:12px;align-items:center;border:1px solid var(--grey);border-radius:6px;padding:12px 14px;margin:10px 0;cursor:pointer;min-height:48px;box-sizing:border-box}
+.su-opt input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--red)}
+.su-opt:has(input:checked){border:2px solid var(--red);padding:11px 13px}
+.su-opt:focus-within,#su-form button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#su-body .su-err{color:var(--redtext);font-weight:700;margin:14px 0 0;min-height:1.6em}
+#su-nav{display:flex;flex:none;justify-content:space-between;align-items:center;background:#B4442F;padding:8px}
+#su-nav:empty{display:none}
+#su-form button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 1rem NunitoP,system-ui,sans-serif;color:#fff;background:transparent;border:0;border-radius:6px;min-height:48px;min-width:64px;padding:8px 14px;cursor:pointer}
+#su-form button.su-solid{background:#8F2C1A}
+#su-nav button:focus-visible{outline-color:#fff;outline-offset:-3px}
+#su-form button.su-big{background:#B4442F}
+#su-form button.su-wide{width:100%;letter-spacing:.06em}
+.su-list{list-style:none;margin:0;padding:0}
+#su-form .su-list button{width:100%;justify-content:flex-start;text-align:left;color:var(--ink);border:1px solid var(--grey);margin:6px 0;font-weight:400}
+#su-form .su-list button[aria-current]{border:2px solid var(--red);font-weight:700}
+.su-sr,.su-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.su-fwd{animation:su-fwd .32s ease-out}.su-rev{animation:su-rev .32s ease-out}
+@keyframes su-fwd{from{opacity:0;transform:translateX(48px)}}
+@keyframes su-rev{from{opacity:0;transform:translateX(-48px)}}
+.su-keys{display:flex;justify-content:center;align-items:flex-start;margin-bottom:22px;height:88px;isolation:isolate}
+.su-keys i{position:relative;box-sizing:border-box;width:24px;height:86px;background:#FFF;border:1px solid #1F1E1B;border-left-width:0;border-radius:0 0 4px 4px}
+@media (prefers-color-scheme:dark){.su-keys i{background:#CFCBC1}}
+.su-keys i:first-child{border-left-width:1px}
+.su-keys b{position:absolute;top:-1px;right:-8px;width:15px;height:52px;background:#1F1E1B;border-radius:0 0 3px 3px;z-index:1}
+.su-keys i:nth-child(1){animation:su-key .22s 0.10s ease-out,su-key .55s .8s ease-out}
+.su-keys i:nth-child(2){animation:su-key .22s 0.16s ease-out}
+.su-keys i:nth-child(3){animation:su-key .22s 0.22s ease-out,su-key .55s .8s ease-out}
+.su-keys i:nth-child(4){animation:su-key .22s 0.28s ease-out}
+.su-keys i:nth-child(5){animation:su-key .22s 0.34s ease-out,su-key .55s .8s ease-out}
+.su-keys i:nth-child(6){animation:su-key .22s 0.40s ease-out}
+.su-keys i:nth-child(7){animation:su-key .22s 0.46s ease-out}
+@keyframes su-key{30%,60%{background:#C23A22;height:82px}}
+.su-tick{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.su-tick circle,.su-tick path{stroke-dasharray:1 2;animation:su-draw .7s .9s ease-out both}
+.su-tick path{animation-delay:1.45s;animation-duration:.45s}
+@keyframes su-draw{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}}
+.su-arrive h3,.su-arrive p,.su-arrive .su-big{animation:su-up .5s 1.65s ease-out both}
+#su-body .su-arrive h3{margin-top:16px}.su-arrive p{animation-delay:1.8s}#su-form .su-arrive .su-big{animation-delay:2s}
+@keyframes su-up{from{opacity:0;transform:translateY(14px)}}
+@media (max-width:600px){#signup-dialog{width:100vw;max-height:100dvh;height:100dvh}#su-body{min-height:0}}
+@media (prefers-reduced-motion:reduce){#signup-dialog *{animation:none!important;transition:none!important}}
