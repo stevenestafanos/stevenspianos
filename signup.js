@@ -11,7 +11,7 @@ const ages=[...Array(14)].map((_,i)=>String(i+4)).concat('Adult (18+)');
 const countries=(()=>{try{const n=new Intl.DisplayNames(['en'],{type:'region'}),out=[];for(let a=65;a<91;a++)for(let b=65;b<91;b++){const c=String.fromCharCode(a,b),x=n.of(c);if(x&&x!==c&&!/Unknown|Pseudo/.test(x)&&!out.includes(x))out.push(x)}return out.sort((p,q)=>p.localeCompare(q))}catch(e){return['Canada','United States']}})();
 const Q=[
 {q:"Who's taking lessons?",hint:"Your details are only used to arrange your lessons.",req:1,fields:[{k:'first',l:'First name',ac:'given-name'},{k:'last',l:'Last name',ac:'family-name'}]},
-{q:"How old is the student?",req:1,fields:[{k:'age',l:'Age',type:'select',o:ages}]},
+{q:"How old is the student?",hint:"Young children are ready when they can read letters, or are just about to.",req:1,fields:[{k:'age',l:'Age',type:'select',o:ages}]},
 {q:"Parent or guardian full name",req:1,when:d=>d.age&&!adult(d),fields:[{k:'pfirst',l:'First name'},{k:'plast',l:'Last name'}]},
 {q:"Email address",req:1,fields:[{k:'email',l:'Email address',type:'email',ac:'email'}]},
 {q:"Phone number",hint:"Include your country code if outside Canada.",req:1,fields:[{k:'phone',l:'Phone number',type:'tel',ac:'tel',p:'+1 613 555 0123'}]},
