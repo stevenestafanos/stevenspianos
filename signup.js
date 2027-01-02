@@ -7,7 +7,7 @@ if(!dlg||!dlg.showModal)return;
 const $=id=>document.getElementById('su-'+id);
 let data={},at=-1,listOpen=false;
 const adult=d=>d.age==='Adult (18+)';
-const ages=[...Array(13)].map((_,i)=>String(i+5)).concat('Adult (18+)');
+const ages=[...Array(14)].map((_,i)=>String(i+4)).concat('Adult (18+)');
 const countries=(()=>{try{const n=new Intl.DisplayNames(['en'],{type:'region'}),out=[];for(let a=65;a<91;a++)for(let b=65;b<91;b++){const c=String.fromCharCode(a,b),x=n.of(c);if(x&&x!==c&&!/Unknown|Pseudo/.test(x)&&!out.includes(x))out.push(x)}return out.sort((p,q)=>p.localeCompare(q))}catch(e){return['Canada','United States']}})();
 const Q=[
 {q:"Who's taking lessons?",hint:"Your details are only used to arrange your lessons.",req:1,fields:[{k:'first',l:'First name',ac:'given-name'},{k:'last',l:'Last name',ac:'family-name'}]},
